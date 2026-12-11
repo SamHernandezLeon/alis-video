@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="ALIS VIDEO - Tu biblioteca de videos">
+  <title>ALIS VIDEO</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101010;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px 18px;
+      background: #181818;
+      border-bottom: 1px solid #292929;
+    }
+    header h1 {
+      margin: 0;
+      color: #e50914;
+      font-size: 27px;
+      letter-spacing: 2px;
+    }
+    header p { color: #aaa; margin-bottom: 0; }
+    main { padding: 20px 16px; }
+    .panel {
+      background: #1c1c1c;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 19px; margin-top: 0; }
+    button {
+      background: #e50914;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 17px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .muted { color: #aaa; font-size: 14px; }
+    nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      background: #181818;
+      padding: 15px 5px;
+      border-top: 1px solid #333;
+      color: #ddd;
+      font-size: 13px;
+    }
+    main { padding-bottom: 90px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ALIS VIDEO</h1>
+    <p>Tu entretenimiento, donde quieras.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Bienvenido a ALIS VIDEO</h2>
+      <p class="muted">
+        Tu biblioteca personal de videos online y offline.
+      </p>
+      <p id="connection">Comprobando conexión...</p>
+    </section>
+
+    <section class="panel">
+      <h2>Mi biblioteca</h2>
+      <p class="muted">
+        Aquí estarán tus videos guardados para verlos sin Internet.
+      </p>
+      <button onclick="alert('Próximamente: biblioteca de videos')">
+        Explorar videos
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>Mis descargas</h2>
+      <p class="muted">
+        Tus videos disponibles sin conexión aparecerán aquí.
+      </p>
+    </section>
+  </main>
+
+  <nav>
+    <span>Inicio</span>
+    <span>Buscar</span>
+    <span>Descargas</span>
+    <span>Perfil</span>
+  </nav>
+
+  <script>
+    function actualizarConexion() {
+      document.getElementById("connection").textContent =
+        navigator.onLine
+          ? "🟢 Con conexión a Internet"
+          : "🔴 Sin conexión a Internet";
+    }
+    actualizarConexion();
+    window.addEventListener("online", actualizarConexion);
+    window.addEventListener("offline", actualizarConexion);
+  </script>
+</body>
+</html>
